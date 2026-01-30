@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RK Event’s Réunion — Mariage & Évènementiel</title>
+  <meta name="description" content="Organisation de mariages et évènements à La Réunion : DJ premium, décoration, photobooth, Box Magasine, voiture de luxe, photo/vidéo." />
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#11131a;
+      --text:#f3f4f6;
+      --muted:#c7cad1;
+      --line:#232634;
+      --accent:#d7b56d; /* doré */
+      --accent2:#7dd3fc; /* bleu clair */
+      --ok:#34d399;
+      --shadow: 0 18px 45px rgba(0,0,0,.45);
+      --r:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 15% 10%, rgba(215,181,109,.16), transparent 60%),
+                                radial-gradient(900px 500px at 90% 15%, rgba(125,211,252,.10), transparent 55%),
+                                var(--bg);
+              color:var(--text); font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(12px);
+      background:rgba(11,12,16,.62); border-bottom:1px solid rgba(35,38,52,.75);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background:linear-gradient(135deg, rgba(215,181,109,.95), rgba(125,211,252,.60));
+      box-shadow: var(--shadow);
+    }
+    .brand h1{font-size:15px; margin:0; letter-spacing:.2px}
+    .brand p{margin:2px 0 0; font-size:12px; color:var(--muted)}
+    .links{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{
+      padding:10px 12px; border:1px solid rgba(35,38,52,.9);
+      border-radius:999px; color:var(--muted);
+      transition:.2s ease; font-size:13px;
+    }
+    .links a:hover{border-color:rgba(215,181,109,.65); color:var(--text); transform:translateY(-1px)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:12px 14px; border-radius:999px; border:1px solid rgba(215,181,109,.35);
+      background:linear-gradient(135deg, rgba(215,181,109,.22), rgba(125,211,252,.10));
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      color:var(--text); font-weight:650;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(215,181,109,.75)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(215,181,109,.98), rgba(215,181,109,.68));
+      color:#1b1406; border-color:rgba(215,181,109,.95);
+    }
+    .btn.primary:hover{filter:brightness(1.03)}
+    .hero{padding:54px 0 24px}
+    .hero-grid{display:grid; gap:18px; grid-template-columns: 1.15fr .85fr; align-items:stretch}
+    @media (max-width: 860px){.hero-grid{grid-template-columns:1fr}}
+    .card{
+      background:linear-gradient(180deg, rgba(17,19,26,.92), rgba(17,19,26,.72));
+      border:1px solid rgba(35,38,52,.95);
+      border-radius:var(--r); padding:18px; box-shadow: var(--shadow);
+    }
+    .kicker{display:inline-flex; gap:8px; align-items:center; color:var(--muted); font-size:13px}
+    .dot{width:8px; height:8px; border-radius:99px; background:var(--ok); box-shadow:0 0 18px rgba(52,211,153,.55)}
+    .hero h2{margin:12px 0 10px; font-size:40px; line-height:1.05; letter-spacing:-.6px}
+    @media (max-width: 520px){.hero h2{font-size:34px}}
+    .hero p{margin:0; color:var(--muted); font-size:15px; line-height:1.55}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .mini{
+      display:grid; gap:10px; grid-template-columns:1fr 1fr;
+    }
+    .pill{
+      padding:12px; border-radius:16px; border:1px solid rgba(35,38,52,.95);
+      background:rgba(11,12,16,.35);
+    }
+    .pill b{display:block; font-size:13px}
+    .pill span{display:block; margin-top:4px; color:var(--muted); font-size:12px; line-height:1.35}
+    .section{padding:26px 0}
+    .section h3{margin:0 0 12px; font-size:20px}
+    .grid3{display:grid; gap:14px; grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 900px){.grid3{grid-template-columns:1fr}}
+    .item h4{margin:0 0 6px; font-size:16px}
+    .item p{margin:0; color:var(--muted); font-size:13px; line-height:1.55}
+    .pricing{display:grid; gap:14px; grid-template-columns:repeat(2,1fr)}
+    @media (max-width: 900px){.pricing{grid-template-columns:1fr}}
+    .price{
+      position:relative; overflow:hidden;
+    }
+    .badge{
+      position:absolute; top:14px; right:14px;
+      padding:8px 10px; border-radius:999px;
+      background:rgba(215,181,109,.12); border:1px solid rgba(215,181,109,.45);
+      font-size:12px; color:var(--text);
+    }
+    .price h4{margin:0 0 8px; font-size:16px}
+    .price .big{font-size:28px; font-weight:800; letter-spacing:-.4px}
+    .price .old{color:rgba(243,244,246,.65); text-decoration:line-through; margin-left:10px; font-size:14px}
+    .ul{margin:12px 0 0; padding:0 0 0 18px; color:var(--muted); font-size:13px; line-height:1.6}
+    .gallery{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .ph{
+      border-radius:16px; border:1px solid rgba(35,38,52,.95);
+      background:linear-gradient(135deg, rgba(215,181,109,.20), rgba(125,211,252,.10));
+      min-height:120px;
+    }
+    .ph.a{grid-column: span 7; min-height:240px}
+    .ph.b{grid-column: span 5; min-height:240px}
+    .ph.c{grid-column: span 4}
+    .ph.d{grid-column: span 4}
+    .ph.e{grid-column: span 4}
+    @media (max-width: 860px){
+      .ph.a,.ph.b,.ph.c,.ph.d,.ph.e{grid-column: span 12}
+    }
+    .faq details{
+      border:1px solid rgba(35,38,52,.95);
+      border-radius:16px; padding:12px 14px; background:rgba(17,19,26,.6);
+      margin-bottom:10px;
+    }
+    .faq summary{cursor:pointer; font-weight:700}
+    .faq p{color:var(--muted); margin:10px 0 0; font-size:13px; line-height:1.55}
+    form{display:grid; gap:10px}
+    input,textarea{
+      width:100%; padding:12px 12px; border-radius:14px;
+      border:1px solid rgba(35,38,52,.95);
+      background:rgba(11,12,16,.45); color:var(--text);
+      outline:none;
+    }
+    input:focus,textarea:focus{border-color:rgba(215,181,109,.65)}
+    textarea{min-height:110px; resize:vertical}
+    .footer{padding:30px 0 40px; color:var(--muted); font-size:12px}
+    .split{display:grid; gap:14px; grid-template-columns:1fr 1fr}
+    @media (max-width: 860px){.split{grid-template-columns:1fr}}
+    .smallnote{font-size:12px;color:var(--muted);line-height:1.45}
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>RK Event’s Réunion</h1>
+          <p>Mariage • Évènementiel • Expériences premium</p>
+        </div>
+      </div>
+
+      <nav class="links" aria-label="Navigation">
+        <a href="#services">Services</a>
+        <a href="#offres">Offres</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact" class="btn">Devis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="card">
+          <div class="kicker"><span class="dot"></span> Disponible sur La Réunion — réponse rapide</div>
+          <h2>Le mariage qui marque les esprits.</h2>
+          <p>
+            DJ premium, décoration, photobooth, Box Magasine, voiture de luxe, photo/vidéo :
+            on s’occupe du rendu, de l’ambiance et du “wow effect”.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="tel:+262692947102">📞 Appeler 0692 94 71 02</a>
+            <a class="btn" href="https://wa.me/262692947102?text=Bonjour%20RK%20Event%E2%80%99s%20R%C3%A9union%2C%20je%20souhaite%20un%20devis%20pour%20mon%20%C3%A9v%C3%A8nement%20(%20date%2C%20lieu%2C%20nombre%20d%E2%80%99invit%C3%A9s%20).">💬 WhatsApp</a>
+            <a class="btn" href="#offres">✨ Voir les offres</a>
+          </div>
+
+          <div class="mini" style="margin-top:16px">
+            <div class="pill"><b>Ambiance romantique</b><span>Éclairage, étincelles froides, bulles, scénographie.</span></div>
+            <div class="pill"><b>Presta clé en main</b><span>Coordination, timing, prestataires, fluidité du jour J.</span></div>
+            <div class="pill"><b>Photos qui durent</b><span>Box Magasine + souvenirs numériques illimités.</span></div>
+            <div class="pill"><b>Prestige Réunion</b><span>Une touche locale (lumières, vibes, élégance).</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px">Devis rapide</h3>
+          <p class="smallnote">Dis-moi la date, le lieu et le nombre d’invités. Je te réponds avec une proposition claire.</p>
+
+          <div class="pill" style="margin-top:10px">
+            <b>Contact direct</b>
+            <span>📞 <a href="tel:+262692947102">+262 692 94 71 02</a><br/>💬 <a href="https://wa.me/262692947102">WhatsApp</a></span>
+          </div>
+
+          <div class="pill" style="margin-top:10px">
+            <b>Horaires</b>
+            <span>7j/7 selon planning • Interventions sur toute l’île</span>
+          </div>
+
+          <div class="pill" style="margin-top:10px">
+            <b>Réseaux</b>
+            <span>Ajoute ici tes liens Instagram / Facebook</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="wrap">
+        <h3>Services</h3>
+        <div class="grid3">
+          <div class="card item">
+            <h4>🎧 DJ Premium & Animation</h4>
+            <p>Set sur-mesure, micro, ambiance, jeux lumières, machine à bulles, étincelles froides.</p>
+          </div>
+          <div class="card item">
+            <h4>🌿 Décoration & Scénographie</h4>
+            <p>Thèmes élégants, arche, tables, coins photos, façade, harmonisation des couleurs.</p>
+          </div>
+          <div class="card item">
+            <h4>📸 Photobooth & Box Magasine</h4>
+            <p>500 tirages, envois numériques illimités, personnalisation, souvenirs premium.</p>
+          </div>
+          <div class="card item">
+            <h4>🚗 Voiture de luxe</h4>
+            <p>Arrivée “waouh” avec véhicule premium, décoration + champagne selon formule.</p>
+          </div>
+          <div class="card item">
+            <h4>🎥 Photo & Vidéo</h4>
+            <p>Préparatifs → gâteau, drone, galerie USB, film souvenir (selon option).</p>
+          </div>
+          <div class="card item">
+            <h4>🧭 Coordination Jour J</h4>
+            <p>Timing, prestataires, imprévus : on gère pour que tu profites à fond.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offres" class="section">
+      <div class="wrap">
+        <h3>Offres vedettes</h3>
+        <div class="pricing">
+          <div class="card price">
+            <div class="badge">Best value</div>
+            <h4>✨ Offre Élégance</h4>
+            <div>
+              <span class="big">3 620€</span>
+              <span class="old">4 770€</span>
+            </div>
+            <ul class="ul">
+              <li>DJ premium + animation + jeux lumières</li>
+              <li>Machine à bulles + 2 étincelles froides</li>
+              <li>Box Magasine (déco comprise)</li>
+              <li>Photobooth (ex : 5h, 500 tirages, envois illimités)</li>
+              <li>Options : voiture / photo-vidéo</li>
+            </ul>
+            <div class="cta" style="margin-top:14px">
+              <a class="btn primary" href="#contact">Demander un devis</a>
+              <a class="btn" href="https://wa.me/262692947102?text=Bonjour%20RK%20Event%E2%80%99s%20R%C3%A9union%2C%20je%20souhaite%20l%E2%80%99offre%20%C3%89l%C3%A9gance%20pour%20ma%20date%20%3A">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="card price">
+            <div class="badge">Premium</div>
+            <h4>👑 Offre Prestige</h4>
+            <div>
+              <span class="big">4 140€</span>
+              <span class="old">5 500€</span>
+            </div>
+            <ul class="ul">
+              <li>DJ premium + show + options ambiance</li>
+              <li>Coordination du jour J (10h → 00h)</li>
+              <li>Box Magasine (déco comprise)</li>
+              <li>Photobooth (500 tirages + illimité numérique)</li>
+              <li>Options : voiture luxe + chauffeur / photo-vidéo / drone</li>
+            </ul>
+            <div class="cta" style="margin-top:14px">
+              <a class="btn primary" href="#contact">Demander un devis</a>
+              <a class="btn" href="https://wa.me/262692947102?text=Bonjour%20RK%20Event%E2%80%99s%20R%C3%A9union%2C%20je%20souhaite%20l%E2%80%99offre%20Prestige%20pour%20ma%20date%20%3A">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="smallnote" style="margin-top:10px">
+          *Les prix / contenus peuvent être ajustés selon la date, le lieu, la durée et le niveau de personnalisation.
+        </p>
+      </div>
+    </section>
+
+    <section id="galerie" class="section">
+      <div class="wrap">
+        <h3>Galerie</h3>
+        <p class="smallnote">Ici tu mettras tes vraies photos (mariages, arches, salle, box, photobooth…). Pour l’instant ce sont des “placeholders”.</p>
+        <div class="gallery" style="margin-top:12px">
+          <div class="ph a"></div>
+          <div class="ph b"></div>
+          <div class="ph c"></div>
+          <div class="ph d"></div>
+          <div class="ph e"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis" class="section">
+      <div class="wrap">
+        <h3>Avis clients</h3>
+        <div class="grid3">
+          <div class="card item">
+            <h4>⭐️⭐️⭐️⭐️⭐️</h4>
+            <p>“Ambiance incroyable, super pro, déco sublime. On recommande à 100% !”</p>
+          </div>
+          <div class="card item">
+            <h4>⭐️⭐️⭐️⭐️⭐️</h4>
+            <p>“La Box Magasine a fait sensation, souvenirs au top et équipe réactive.”</p>
+          </div>
+          <div class="card item">
+            <h4>⭐️⭐️⭐️⭐️⭐️</h4>
+            <p>“Timing carré, DJ au top, lumières et effets vraiment premium.”</p>
+          </div>
+        </div>
+        <p class="smallnote" style="margin-top:10px">Remplace ces avis par tes vrais avis Google / Facebook.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="card faq">
+          <h3 style="margin-top:0">FAQ</h3>
+          <details>
+            <summary>Vous vous déplacez sur toute l’île ?</summary>
+            <p>Oui, selon disponibilité et conditions (Nord / Sud / Est / Ouest). Dis-moi le lieu et la date.</p>
+          </details>
+          <details>
+            <summary>Combien de temps à l’avance réserver ?</summary>
+            <p>Pour les samedis de haute saison, le plus tôt possible. Même si c’est proche, tente : on voit le planning.</p>
+          </details>
+          <details>
+            <summary>Vous faites du “sur-mesure” ?</summary>
+            <p>Oui : thème, couleurs, effets, déroulé, options photo/vidéo, voiture… On adapte au budget.</p>
+          </details>
+        </div>
+
+        <div id="contact" class="card">
+          <h3 style="margin-top:0">Contact / Devis</h3>
+          <p class="smallnote">Ce formulaire est une maquette (sans envoi automatique). Pour le rendre fonctionnel, je te branche un Google Form / WhatsApp / Email.</p>
+
+          <form onsubmit="return fakeSubmit(event)">
+            <input required name="nom" placeholder="Nom / Prénom" />
+            <input required name="tel" placeholder="Téléphone" />
+            <input name="date" placeholder="Date de l’évènement (ex : 12/08/2026)" />
+            <input name="lieu" placeholder="Lieu (commune / salle)" />
+            <input name="invites" placeholder="Nombre d’invités (approx.)" />
+            <textarea name="message" placeholder="Dis-moi ce que tu veux : DJ, déco, photobooth, box, voiture, photo/vidéo…"></textarea>
+            <button class="btn primary" type="submit">Envoyer la demande</button>
+            <div id="msg" class="smallnote" style="display:none;margin-top:8px"></div>
+          </form>
+
+          <div class="cta" style="margin-top:14px">
+            <a class="btn" href="tel:+262692947102">📞 Appeler</a>
+            <a class="btn" href="https://wa.me/262692947102">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+          <span>© <span id="year"></span> RK Event’s Réunion — Tous droits réservés</span>
+          <span>Créé avec amour • La Réunion</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function fakeSubmit(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const nom = (data.get("nom")||"").toString().trim();
+      const date = (data.get("date")||"").toString().trim();
+      const lieu = (data.get("lieu")||"").toString().trim();
+
+      const msg = document.getElementById("msg");
+      msg.style.display = "block";
+      msg.textContent = "✅ Merci " + (nom||"!") + " — demande enregistrée (maquette). Pour un vrai envoi automatique, je te connecte ça à WhatsApp / Email.";
+      // Option : ouvrir WhatsApp pré-rempli
+      // window.location.href = "https://wa.me/262692947102?text=" + encodeURIComponent("Bonjour, je m'appelle " + nom + ". Date: " + date + ". Lieu: " + lieu + ". Je souhaite un devis.");
+      return false;
+    }
+  </script>
+</body>
+</html>
